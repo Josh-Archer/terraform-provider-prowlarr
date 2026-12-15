@@ -2,6 +2,7 @@ package helpers
 
 import (
 	"fmt"
+	"net/http"
 
 	"github.com/devopsarr/prowlarr-go/prowlarr"
 )
@@ -31,4 +32,10 @@ func ParseClientError(action, name string, err error) string {
 	}
 
 	return fmt.Sprintf("Unable to %s %s, got error: %s", action, name, err)
+}
+
+// IsNotFound reports whether the API answered with HTTP 404, meaning the
+// remote object no longer exists (e.g. it was deleted outside Terraform).
+func IsNotFound(resp *http.Response) bool {
+	return resp != nil && resp.StatusCode == http.StatusNotFound
 }

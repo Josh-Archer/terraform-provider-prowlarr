@@ -46,6 +46,12 @@ func TestAccTagResource(t *testing.T) {
 				ImportState:       true,
 				ImportStateVerify: true,
 			},
+			// Out-of-band delete: refresh must drop it from state and plan a recreate
+			{
+				Config:             testAccTagResourceConfig("test", "nzb"),
+				Check:              testAccCheckResourceDisappears("prowlarr_tag.test", "tag"),
+				ExpectNonEmptyPlan: true,
+			},
 			// Delete testing automatically occurs in TestCase
 		},
 	})
