@@ -47,6 +47,12 @@ func TestAccIndexerProxyHTTPResource(t *testing.T) {
 				ImportStateVerify:       true,
 				ImportStateVerifyIgnore: []string{"password"},
 			},
+			// Out-of-band delete: refresh must drop it from state and plan a recreate
+			{
+				Config:             testAccIndexerProxyHTTPResourceConfig("resourceHTTPTest", "User"),
+				Check:              testAccCheckResourceDisappears("prowlarr_indexer_proxy_http.test", "indexerproxy"),
+				ExpectNonEmptyPlan: true,
+			},
 			// Delete testing automatically occurs in TestCase
 		},
 	})
